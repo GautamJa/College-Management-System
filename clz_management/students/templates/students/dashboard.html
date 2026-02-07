@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Dashboard</h1>
+    <p>Total Students: {{ total_students }}</p>
+
+    <h2>Students per Department</h2>
+    <canvas id="deptChart"></canvas>
+
+    <h2>Students per Semester</h2>
+    <canvas id="semChart"></canvas>
+
+    <h2>Average Marks per Subject</h2>
+    <canvas id="marksChart"></canvas>
+
+    <script>
+        // Parse JSON passed from view
+        const studentsPerDept = JSON.parse('{{ students_per_department|escapejs }}');
+        const studentsPerSem = JSON.parse('{{ students_per_semester|escapejs }}');
+        const marksAvg = JSON.parse('{{ marks_avg_per_subject|escapejs }}');
+
+        // Department Chart
+        const ctxDept = document.getElementById('deptChart').getContext('2d');
+        new Chart(ctxDept, {
+            type: 'bar',
+            data: {
+                labels: studentsPerDept.labels,
+                datasets: [{
+                    label: 'Students per Department',
+                    data: studentsPerDept.data,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)'
+                }]
+            }
+        });
+
+        // Semester Chart
+        const ctxSem = document.getElementById('semChart').getContext('2d');
+        new Chart(ctxSem, {
+            type: 'bar',
+            data: {
+                labels: studentsPerSem.labels,
+                datasets: [{
+                    label: 'Students per Semester',
+                    data: studentsPerSem.data,
+                    backgroundColor: 'rgba(255, 99, 132, 0.5)'
+                }]
+            }
+        });
+
+        // Marks Chart
+        const ctxMarks = document.getElementById('marksChart').getContext('2d');
+        new Chart(ctxMarks, {
+            type: 'line',
+            data: {
+                labels: marksAvg.labels,
+                datasets: [{
+                    label: 'Average Marks',
+                    data: marksAvg.data,
+                    backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    fill: true
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

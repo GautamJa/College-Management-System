@@ -1,0 +1,52 @@
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.4),
+            rgba(0, 0, 0, 0.4)
+        ),
+        url("../images/bg.jpg");
+    background-size: 110% auto;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-height: 800px) {
+    body {
+        background-size:  100%;
+    }
+}
+.card {
+    background-color: #ffffff;  
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+    padding: 30px;
+    width: 350px;
+
+   
+} 
+
+
+h3 {
+    font-weight: bold;
+}
+
+input:focus {
+    border-color: #198754;
+    box-shadow: 0 0 5px rgba(25,135,84,.5);
+}
+h2.fw-bold {
+    font-size: 24px;
+}
+
+.login-logo {
+    width: 0px;        
+    height: 0px;      
+    margin-bottom: 10px;     
+}
